@@ -85,42 +85,67 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const fake = document.getElementById("player-fake");
   const embed = document.getElementById("player-embed");
+
+  const tmdbNumericId = (() => {
+    if (item.tmdbId) return String(item.tmdbId);
+    const parsed = window.TMDB.parseId(item.id);
+    if (parsed?.tmdbId) return String(parsed.tmdbId);
+    const match = String(item.id || "").match(/(\d+)/);
+    return match ? match[1] : "";
+  })();
+
+  const movieEmbedUrl = tmdbNumericId
+    ? `https://pelixplay.app/embed/embed-final.html?id=${encodeURIComponent(tmdbNumericId)}`
+    : "";
+
+  const mountPlayer = (server = "1") => {
+    if (!embed) return;
+    embed.classList.add("is-selected");
+
+    // Películas: reproductor PelixPlay con ID TMDB
+    if (item.type === "movie" && movieEmbedUrl) {
+      embed.innerHTML = `<iframe
+        src="${movieEmbedUrl}"
+        title="Reproducir ${item.title}"
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>`;
+      return;
+    }
+
+    // Series/anime (por ahora tráiler o aviso)
+    if (item.trailerKey && server === "1") {
+      embed.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerKey}" title="Trailer ${item.title}" allowfullscreen loading="lazy"></iframe>`;
+      return;
+    }
+
+    embed.innerHTML = `
+      <div style="display:grid;place-content:center;height:100%;padding:2rem;text-align:center;gap:0.75rem">
+        <strong style="font-size:1.25rem">${item.title}</strong>
+        <p style="color:var(--muted);max-width:36ch">Reproductor de películas listo. Para series/anime aún no hay embed configurado.</p>
+      </div>`;
+  };
+
   if (fake) {
     fake.style.backgroundImage = `url('${backdrop}')`;
     fake.addEventListener("click", () => {
-      fake.classList.add("!hidden");
       fake.style.display = "none";
-      embed?.classList.add("is-selected");
-      if (embed) {
-        if (item.trailerKey) {
-          embed.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerKey}" title="Trailer ${item.title}" allowfullscreen loading="lazy"></iframe>`;
-        } else {
-          embed.innerHTML = `
-            <div style="display:grid;place-content:center;height:100%;padding:2rem;text-align:center;gap:0.75rem">
-              <strong style="font-size:1.25rem">${item.title}</strong>
-              <p style="color:var(--muted);max-width:36ch">Sin tráiler en TMDB. Aquí puedes conectar tu reproductor.</p>
-            </div>`;
-        }
-      }
+      mountPlayer("1");
     });
   }
 
-  document.querySelectorAll("[data-server]").forEach((btn) => {
+  document.querySelectorAll("[data-server]").forEach((btn, index) => {
+    btn.dataset.server = String(index + 1);
     btn.addEventListener("click", () => {
       document
         .querySelectorAll("[data-server]")
         .forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
-      if (embed?.classList.contains("is-selected")) {
-        if (item.trailerKey && btn.dataset.server === "1") {
-          embed.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerKey}" title="Trailer ${item.title}" allowfullscreen loading="lazy"></iframe>`;
-        } else {
-          embed.innerHTML = `
-            <div style="display:grid;place-content:center;height:100%;padding:2rem;text-align:center">
-              <p>Servidor: <strong>${btn.textContent}</strong></p>
-              <p style="color:var(--muted);margin-top:0.5rem">Demo sin stream real · metadata TMDB.</p>
-            </div>`;
-        }
+      if (embed?.classList.contains("is-selected") || fake?.style.display === "none") {
+        if (fake) fake.style.display = "none";
+        mountPlayer(btn.dataset.server);
       }
     });
   });
