@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d60043" />
+    <title>Iniciar sesión · Plix</title>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/login.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-card__brand">
+          <img
+            class="login-card__logo"
+            src="./assets/logo-lzplay.png"
+            alt="lzplay"
+            width="160"
+            height="56"
+          />
+          <h1 id="login-title">Conecta tu cuenta Plix</h1>
+          <p>Usa el mismo usuario y PIN de la app Android para entrar a la web.</p>
+        </div>
+
+        <form id="login-form" autocomplete="on">
+          <div class="login-field">
+            <label for="login-username">Usuario</label>
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Tu usuario de Plix"
+              required
+            />
+          </div>
+          <div class="login-field">
+            <label for="login-pin">PIN</label>
+            <input
+              id="login-pin"
+              name="pin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="8"
+              autocomplete="current-password"
+              placeholder="4 a 8 dígitos"
+              required
+            />
+          </div>
+
+          <p class="login-error" id="login-error" hidden></p>
+
+          <div class="login-actions">
+            <button class="btn btn-primary" type="submit" id="btn-sign-in">
+              Iniciar sesión
+            </button>
+            <button class="btn btn-ghost" type="button" id="btn-create">
+              Crear cuenta Plix
+            </button>
+          </div>
+        </form>
+
+        <p class="login-status" id="login-status" hidden>Conectando con Firebase…</p>
+        <p class="login-hint">
+          Misma cuenta que en PLIX2: usuario + PIN (no es correo).
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d60043" />
+    <title>LzPlay! · Películas, series y anime</title>
+    <meta
+      name="description"
+      content="Catálogo demo inspirado en Blog de Pelis HD: películas, series y anime conectados en un sitio web propio."
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body class="lyt-hder-home">
+    <div id="header-root"></div>
+
+    <div class="page-shell home">
+      <section class="hero" id="hero" aria-label="Destacado"></section>
+
+      <main class="main-wrap">
+        <div class="bs-cont">
+          <section class="section" style="margin-top: -3rem; position: relative; z-index: 5">
+            <div class="section-head">
+              <h2 class="section-title">Destacados</h2>
+              <span id="tmdb-status" class="section-link" style="opacity:.7">Cargando TMDB…</span>
+            </div>
+            <div class="carousel" id="feat-carousel">
+              <div class="carousel__nav">
+                <button type="button" data-prev aria-label="Anterior">‹</button>
+                <button type="button" data-next aria-label="Siguiente">›</button>
+              </div>
+              <div class="carousel__track" id="feat-track"></div>
+            </div>
+          </section>
+
+          <section class="section top10">
+            <div class="section-head">
+              <h2 class="section-title">🔥 Top 10</h2>
+            </div>
+            <div class="top10__track" id="top10-track"></div>
+          </section>
+
+          <section class="section">
+            <div class="tabs-head">
+              <div class="tabs-pill">
+                <button type="button" data-tab="panel-movies">Películas</button>
+                <button type="button" class="is-selected" data-tab="panel-anime">Anime</button>
+                <button type="button" data-tab="panel-series">Series</button>
+              </div>
+            </div>
+
+            <div class="layout-split">
+              <div>
+                <div class="tab-panel" id="panel-movies">
+                  <div class="grid-cards" id="tab-movies"></div>
+                  <div style="text-align: center; margin-top: 1.5rem">
+                    <a class="btn btn-primary" href="./pages/peliculas.html">Mostrar todo</a>
+                  </div>
+                </div>
+                <div class="tab-panel is-visible" id="panel-anime">
+                  <div class="grid-cards" id="tab-anime"></div>
+                  <div style="text-align: center; margin-top: 1.5rem">
+                    <a class="btn btn-primary" href="./pages/anime.html">Mostrar todo</a>
+                  </div>
+                </div>
+                <div class="tab-panel" id="panel-series">
+                  <div class="grid-cards" id="tab-series"></div>
+                  <div style="text-align: center; margin-top: 1.5rem">
+                    <a class="btn btn-primary" href="./pages/series.html">Mostrar todo</a>
+                  </div>
+                </div>
+              </div>
+              <aside class="sidebar">
+                <h3 class="widget-title">Top puntuación</h3>
+                <div class="wgts-pp" id="popular-list"></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="section" id="platforms-section">
+            <div class="section-head">
+              <h2 class="section-title">Plataformas</h2>
+            </div>
+            <div class="platform-blocks" id="platforms-row"></div>
+          </section>
+        </div>
+      </main>
+
+      <div id="footer-root"></div>
+    </div>
+
+    <script type="module" src="./js/firebase.js"></script>
+    <script type="module" src="./js/auth-guard.js"></script>
+    <script src="./data/content.js"></script>
+    <script src="./js/tmdb.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/render.js"></script>
+    <script src="./js/header.js"></script>
+    <script src="./js/footer.js"></script>
+    <script src="./js/home.js"></script>
+  </body>
+</html>

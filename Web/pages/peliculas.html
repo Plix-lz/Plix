@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d60043" />
+    <title>Películas · LzPlay!</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <div id="header-root"></div>
+    <div class="page-shell">
+      <main class="main-wrap">
+        <div class="bs-cont layout-split" id="list-root" data-type="movie">
+          <div>
+            <div class="alert-box">
+              <h1 id="list-heading">Últimas películas</h1>
+              <p id="list-summary"></p>
+            </div>
+            <div class="grid-cards" id="list-grid"></div>
+            <p class="alert-box" id="list-empty" hidden>No hay resultados para este filtro.</p>
+            <div class="pagination" id="list-pagination" hidden></div>
+          </div>
+          <aside class="sidebar">
+            <h3 class="widget-title">Géneros</h3>
+            <div class="wgts-genres list" id="sidebar-genres"></div>
+            <h3 class="widget-title" style="margin-top: 1.5rem">Plataformas</h3>
+            <div class="wgts-genres list" id="sidebar-platforms"></div>
+            <h3 class="widget-title" style="margin-top: 1.5rem">Top puntuación</h3>
+            <div class="wgts-pp" id="popular-list"></div>
+          </aside>
+        </div>
+      </main>
+      <div id="footer-root"></div>
+    </div>
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth-guard.js"></script>
+    <script src="../data/content.js"></script>
+    <script src="../js/tmdb.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/render.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/list.js"></script>
+  </body>
+</html>

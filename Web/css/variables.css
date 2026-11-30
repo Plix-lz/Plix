@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Rubik:wght@700;800&display=swap");
+
+:root {
+  --body-color: #09090b;
+  --wrapper-color: #18181b;
+  --primary-color: #d60043;
+  --primary-hover: #ef1156;
+  --text-color: #ffffff;
+  --light-color: #27272a;
+  --muted: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.08);
+  --f-base: "Outfit", sans-serif;
+  --f-logo: "Rubik", sans-serif;
+  --hder-height: 84px;
+  --c-width: 1250px;
+  --s-width: 325px;
+  --gap: 1rem;
+  --radius: 0.5rem;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}

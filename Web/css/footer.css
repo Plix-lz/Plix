@@ -1,0 +1,172 @@
+.footer {
+  background: var(--wrapper-color);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  margin-top: auto;
+}
+
+.footer__grid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+  }
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  line-height: 0;
+}
+
+.logo__img--footer {
+  height: 2.85rem;
+  max-width: 12rem;
+}
+
+.footer-desc {
+  font-size: 1.05rem;
+  font-weight: 500;
+  opacity: 0.55;
+  max-width: 40ch;
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.footer__social a {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-content: center;
+  transition: background 0.2s var(--ease);
+}
+
+.footer__social a:hover {
+  background: var(--primary-color);
+}
+
+.footer__copy {
+  border-top: 1px solid var(--light-color);
+  color: hsla(0, 0%, 100%, 0.5);
+  text-align: center;
+  padding: 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.footer__copy a {
+  color: #fff;
+}
+
+.footer__copy a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile bottom bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  z-index: 60;
+  padding: 0 6px;
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.bottom-bar.is-hidden {
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+.bottom-bar a,
+.bottom-bar button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: #aaa;
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.bottom-bar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-bar a.is-active,
+.bottom-bar a:hover,
+.bottom-bar button:hover {
+  color: #ff2c6d;
+}
+
+@media (min-width: 768px) {
+  .bottom-bar {
+    display: none;
+  }
+}
+
+/* Search modal mobile */
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4rem;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.search-modal.is-open {
+  display: flex;
+}
+
+.search-modal__panel {
+  width: 92%;
+  max-width: 520px;
+  background: #1a1a1a;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.search-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #333;
+}
+
+.search-modal__body {
+  padding: 1.25rem;
+}
+
+.widget-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}

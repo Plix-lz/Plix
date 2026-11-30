@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d60043" />
+    <title>Detalle · LzPlay!</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body>
+    <div id="header-root"></div>
+    <div class="page-shell" style="padding-top: 0">
+      <section class="post-hder" id="post-hder">
+        <div class="bs-cont post-hder__wrapper">
+          <div class="post__poster">
+            <img id="detail-poster" alt="" />
+          </div>
+          <div class="post__body">
+            <div class="post__meta">
+              <span class="post__type" id="detail-type">Película</span>
+              <span class="post__rating">
+                ★ <span id="detail-rating">0</span>
+                <span class="tmdb">tmdb</span>
+              </span>
+            </div>
+            <h1 class="post__title" id="detail-title"></h1>
+            <p class="post__summary" id="detail-summary"></p>
+            <div class="post__actions">
+              <a class="btn btn-primary" href="#watchNow">Ver ahora</a>
+              <a class="btn btn-ghost" id="back-to-list" href="./peliculas.html">Volver al listado</a>
+            </div>
+          </div>
+        </div>
+        <div class="bs-cont">
+          <div class="post-hder__tabs">
+            <button type="button" class="is-visible" data-id="watchNow">▶ Ver ahora</button>
+            <button type="button" data-id="details">ℹ Detalles</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="main-wrap">
+        <div class="bs-cont layout-split">
+          <div class="post-tab">
+            <div class="post-tab__item is-visible" id="watchNow">
+              <div class="player">
+                <div class="player__fake" id="player-fake">
+                  <span class="player__play">▶</span>
+                </div>
+                <div class="player__embed" id="player-embed"></div>
+                <div class="player__tabs">
+                  <button type="button" class="is-selected" data-server>Servidor 1</button>
+                  <button type="button" data-server>Servidor 2</button>
+                  <button type="button" data-server>Servidor 3</button>
+                </div>
+              </div>
+              <div class="section-head">
+                <h2 class="section-title">Relacionados</h2>
+              </div>
+              <div class="grid-cards" id="related-grid"></div>
+            </div>
+            <div class="post-tab__item" id="details">
+              <ul class="post-details" id="detail-list"></ul>
+            </div>
+          </div>
+          <aside class="sidebar">
+            <h3 class="widget-title">Top puntuación</h3>
+            <div class="wgts-pp" id="popular-list"></div>
+          </aside>
+        </div>
+      </main>
+      <div id="footer-root"></div>
+    </div>
+
+    <script type="module" src="../js/firebase.js"></script>
+    <script type="module" src="../js/auth-guard.js"></script>
+    <script src="../data/content.js"></script>
+    <script src="../js/tmdb.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/render.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/detail.js"></script>
+  </body>
+</html>
