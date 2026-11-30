@@ -125,6 +125,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (url) {
       embed.innerHTML = `<iframe
         src="${url}"
+        width="100%"
+        height="500"
+        style="border: none;"
         title="Reproducir ${item.title}"
         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
         allowfullscreen
