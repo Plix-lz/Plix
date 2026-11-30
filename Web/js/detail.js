@@ -85,6 +85,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const fake = document.getElementById("player-fake");
   const embed = document.getElementById("player-embed");
+  const episodeBar = document.getElementById("episode-bar");
+  const seasonSelect = document.getElementById("season-select");
+  const episodeSelect = document.getElementById("episode-select");
 
   const tmdbNumericId = (() => {
     if (item.tmdbId) return String(item.tmdbId);
@@ -94,18 +97,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     return match ? match[1] : "";
   })();
 
-  const movieEmbedUrl = tmdbNumericId
-    ? `https://pelixplay.app/embed/embed-final.html?id=${encodeURIComponent(tmdbNumericId)}`
-    : "";
+  const isTv = item.type === "serie" || item.type === "anime";
+  let currentSeason = 1;
+  let currentEpisode = 1;
+  let tvSeasons = [];
 
-  const mountPlayer = (server = "1") => {
+  const buildEmbedUrl = () => {
+    if (!tmdbNumericId) return "";
+    if (item.type === "movie") {
+      return `https://pelixplay.app/embed/embed-final.html?id=${encodeURIComponent(tmdbNumericId)}`;
+    }
+    if (isTv) {
+      return `https://pelixplay.app/embed/embed-final.html?id=${encodeURIComponent(
+        tmdbNumericId
+      )}&season=${encodeURIComponent(currentSeason)}&episode=${encodeURIComponent(
+        currentEpisode
+      )}`;
+    }
+    return "";
+  };
+
+  const mountPlayer = () => {
     if (!embed) return;
     embed.classList.add("is-selected");
+    const url = buildEmbedUrl();
 
-    // Películas: reproductor PelixPlay con ID TMDB
-    if (item.type === "movie" && movieEmbedUrl) {
+    if (url) {
       embed.innerHTML = `<iframe
-        src="${movieEmbedUrl}"
+        src="${url}"
         title="Reproducir ${item.title}"
         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
         allowfullscreen
@@ -115,24 +134,84 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    // Series/anime (por ahora tráiler o aviso)
-    if (item.trailerKey && server === "1") {
-      embed.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerKey}" title="Trailer ${item.title}" allowfullscreen loading="lazy"></iframe>`;
-      return;
-    }
-
     embed.innerHTML = `
       <div style="display:grid;place-content:center;height:100%;padding:2rem;text-align:center;gap:0.75rem">
         <strong style="font-size:1.25rem">${item.title}</strong>
-        <p style="color:var(--muted);max-width:36ch">Reproductor de películas listo. Para series/anime aún no hay embed configurado.</p>
+        <p style="color:var(--muted);max-width:36ch">No se pudo armar el reproductor para este título.</p>
       </div>`;
   };
+
+  const fillEpisodes = async (seasonNumber) => {
+    if (!episodeSelect) return;
+    currentSeason = Number(seasonNumber) || 1;
+    episodeSelect.innerHTML = `<option value="1">Cargando…</option>`;
+    try {
+      const episodes = await window.TMDB.getTvSeasonEpisodes(item.id, currentSeason);
+      if (!episodes.length) {
+        episodeSelect.innerHTML = `<option value="1">Episodio 1</option>`;
+        currentEpisode = 1;
+      } else {
+        episodeSelect.innerHTML = episodes
+          .map(
+            (ep) =>
+              `<option value="${ep.episodeNumber}">${ep.episodeNumber}. ${ep.name}</option>`
+          )
+          .join("");
+        currentEpisode = Number(episodes[0].episodeNumber) || 1;
+        episodeSelect.value = String(currentEpisode);
+      }
+    } catch (_) {
+      episodeSelect.innerHTML = `<option value="1">Episodio 1</option>`;
+      currentEpisode = 1;
+    }
+  };
+
+  const setupSeriesPicker = async () => {
+    if (!isTv || !episodeBar) return;
+    episodeBar.hidden = false;
+    try {
+      const meta = await window.TMDB.getTvMeta(item.id);
+      tvSeasons = meta?.seasons?.length
+        ? meta.seasons
+        : [{ seasonNumber: 1, name: "Temporada 1", episodeCount: 1 }];
+    } catch (_) {
+      tvSeasons = [{ seasonNumber: 1, name: "Temporada 1", episodeCount: 1 }];
+    }
+
+    if (seasonSelect) {
+      seasonSelect.innerHTML = tvSeasons
+        .map(
+          (s) =>
+            `<option value="${s.seasonNumber}">${s.name}${
+              s.episodeCount ? ` (${s.episodeCount})` : ""
+            }</option>`
+        )
+        .join("");
+      currentSeason = Number(tvSeasons[0].seasonNumber) || 1;
+      seasonSelect.value = String(currentSeason);
+      seasonSelect.addEventListener("change", async () => {
+        await fillEpisodes(seasonSelect.value);
+        if (embed?.classList.contains("is-selected")) mountPlayer();
+      });
+    }
+
+    if (episodeSelect) {
+      episodeSelect.addEventListener("change", () => {
+        currentEpisode = Number(episodeSelect.value) || 1;
+        if (embed?.classList.contains("is-selected")) mountPlayer();
+      });
+    }
+
+    await fillEpisodes(currentSeason);
+  };
+
+  await setupSeriesPicker();
 
   if (fake) {
     fake.style.backgroundImage = `url('${backdrop}')`;
     fake.addEventListener("click", () => {
       fake.style.display = "none";
-      mountPlayer("1");
+      mountPlayer();
     });
   }
 
@@ -145,7 +224,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       btn.classList.add("is-selected");
       if (embed?.classList.contains("is-selected") || fake?.style.display === "none") {
         if (fake) fake.style.display = "none";
-        mountPlayer(btn.dataset.server);
+        mountPlayer();
       }
     });
   });

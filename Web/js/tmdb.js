@@ -362,6 +362,39 @@ window.TMDB = {
     );
   },
 
+  async getTvMeta(id) {
+    const parsed = this.parseId(id);
+    if (!parsed || parsed.media !== "tv") return null;
+    const details = await this.request(`/tv/${parsed.tmdbId}`);
+    const seasons = (details.seasons || [])
+      .filter((s) => Number(s.season_number) > 0)
+      .map((s) => ({
+        seasonNumber: Number(s.season_number),
+        name: s.name || `Temporada ${s.season_number}`,
+        episodeCount: Number(s.episode_count) || 0,
+      }));
+    return {
+      tmdbId: parsed.tmdbId,
+      seasons,
+      numberOfSeasons: Number(details.number_of_seasons) || seasons.length,
+    };
+  },
+
+  async getTvSeasonEpisodes(id, seasonNumber = 1) {
+    const parsed = this.parseId(id);
+    if (!parsed || parsed.media !== "tv") return [];
+    const data = await this.request(
+      `/tv/${parsed.tmdbId}/season/${Number(seasonNumber) || 1}`
+    );
+    return (data.episodes || []).map((ep) => ({
+      episodeNumber: Number(ep.episode_number),
+      name: ep.name || `Episodio ${ep.episode_number}`,
+      overview: ep.overview || "",
+      still: this.poster(ep.still_path, "w300"),
+      runtime: ep.runtime || null,
+    }));
+  },
+
   async getSimilar(id, limit = 5) {
     const parsed = this.parseId(id);
     if (!parsed) return [];
